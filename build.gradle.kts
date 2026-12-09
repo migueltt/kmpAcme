@@ -14,14 +14,7 @@
  *    limitations under the License.
  */
 
-@file:OptIn(ExperimentalTime::class)
-
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.offsetAt
-import kotlinx.datetime.toLocalDateTime
 import org.gradle.kotlin.dsl.support.uppercaseFirstChar
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 plugins {
     // this is necessary to avoid the plugins to be loaded multiple times
@@ -39,13 +32,6 @@ plugins {
     alias(libs.plugins.dependency.updates) apply true
 }
 
-buildscript {
-    dependencies {
-        classpath(libs.kotlinx.datetime)
-    }
-}
-
-// Applies to all files in all modules.
 spotless {
     kotlin {
         target("**/*.kt")
@@ -138,20 +124,12 @@ subprojects {
                     val buildConfigName = taskName.uppercaseFirstChar()
                     val pkgDirs = group.replace(".", "/")
                     val buildConfigFile = outputDir.get().file("$pkgDirs/$buildConfigName.kt").asFile
-                    val now = Clock.System.now()
-                    val tz = TimeZone.currentSystemDefault()
                     buildConfigFile.parentFile.mkdirs()
                     buildConfigFile.writeText(
                         """
                         |package $group
                         |
-                        |/** Build configuration for module `${project.name}` ($description).
-                        | *
-                        | * Generated on:
-                        | * ```
-                        | * ${now.toLocalDateTime(tz)}${tz.offsetAt(now)}
-                        | * ```
-                        | */
+                        |/** Build configuration for module `${project.name}` ($description). */
                         |internal object $buildConfigName {
                         |    /** Module Identifier - from `${project.name}/build.gradle.kts` module `name`. */
                         |    const val MODULE_ID: String = "${project.name}"

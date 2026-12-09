@@ -16,6 +16,7 @@
 
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -56,6 +57,11 @@ kotlin {
         }
         withHostTest {
             isIncludeAndroidResources = true
+        }
+        withDeviceTestBuilder {
+            sourceSetTreeName = "test"
+        }.configure {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
     }
     // If iOS cannot import 'import KmpCompose' in 'ContentView.swift'
@@ -106,10 +112,13 @@ kotlin {
         iosMain.dependencies {
             // Specific for iOS
         }
+        getByName("androidDeviceTest").dependencies {
+            implementation(libs.androidx.testRunner)
+        }
     }
 }
 
 dependencies {
     // This is required for AndroidStudio built-in Preview for components under `commonMain`.
-    "androidRuntimeClasspath"(libs.compose.ui.tooling)
+    androidRuntimeClasspath(libs.compose.ui.tooling)
 }
