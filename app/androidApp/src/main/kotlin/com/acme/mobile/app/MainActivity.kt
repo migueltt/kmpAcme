@@ -28,13 +28,12 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.AndroidUiModes
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 
 import com.acme.kmp.compose.AcmeApp
 import com.acme.kmp.compose.theme.Theme
+import com.acme.kmp.compose.ui.AcmePreviewAll
 
 /** Android entry point of the application.
  *
@@ -86,41 +85,15 @@ private fun getColorScheme(): ColorScheme {
 
 // ---------------------------------------------------------------------------------------------------------------------
 
-/* Previews can be done in module `app-android`, but it is highly preferred to do it in module `kmpCompose`.
+/* Previews can be done in module `app:androidApp`, but it is highly preferred to do it in module `kmpCompose`.
  * Only implement previews if there's something really specific to the Android implementation.
  *
  * Note that within `app-android/build.gradle.kts` these 2 dependencies must be included:
  * implementation(libs.compose.ui.tooling.preview)
  * debugImplementation(libs.compose.ui.tooling)
  */
-
 @Composable
-@Preview(
-    showBackground = true,
-    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES,
-    showSystemUi = true,
-)
-private fun AcmeAppPreviewDark() {
-    AcmeApp()
-}
-
-@Composable
-@Preview(
-    showBackground = true,
-    uiMode = AndroidUiModes.UI_MODE_NIGHT_NO,
-    showSystemUi = true,
-)
-private fun AcmeAppPreviewLight() {
-    AcmeApp()
-}
-
-@Composable
-@Preview(
-    showBackground = true,
-    uiMode = AndroidUiModes.UI_MODE_NIGHT_NO,
-    showSystemUi = true,
-    fontScale = 2.0f,
-)
-private fun AcmeAppPreviewLargeFont() {
+@AcmePreviewAll
+private fun AcmeAppPreview() {
     AcmeApp()
 }

@@ -21,6 +21,7 @@ plugins {
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.compose.hot.reload)
+    alias(libs.plugins.convention.kotlin.options)
 }
 
 group = "com.acme.desktop"
@@ -28,7 +29,7 @@ description = "Acme Desktop App"
 version = "0.1.0"
 
 dependencies {
-    implementation(project(":kmpCompose"))
+    implementation(projects.kmpCompose)
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.compose.ui.tooling.preview)

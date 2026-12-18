@@ -18,20 +18,13 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.convention.kotlin.options)
 }
 
 group = "com.acme.mobile.app"
 description = "Acme Android Mobile App"
 
 kotlin {
-    compilerOptions {
-        // Enable all warnings as errors
-        // allWarningsAsErrors.set(true)
-
-        // Enable experimental features
-        freeCompilerArgs.add("-XXLanguage:+ExplicitBackingFields")
-        freeCompilerArgs.add("-Xreturn-value-checker=full")
-    }
     dependencies {
         implementation(projects.kmpCompose)
         implementation(libs.androidx.compose.activity)
@@ -52,12 +45,21 @@ kotlin {
 
 android {
     namespace = group.toString()
+    compileSdk {
+        version =
+            release(
+                libs.versions.androidSdkCompile
+                    .get()
+                    .toInt(),
+            ) {
+                minorApiLevel =
+                    libs.versions.androidSdkCompileMinor
+                        .get()
+                        .toInt()
+            }
+    }
     defaultConfig {
         applicationId = group.toString()
-        compileSdk =
-            libs.versions.androidSdkCompile
-                .get()
-                .toInt()
         minSdk =
             libs.versions.androidSdkMin
                 .get()

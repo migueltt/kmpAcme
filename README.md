@@ -11,19 +11,22 @@ using Kotlin Multiplatform and Compose Multiplatform:
 Related technical articles:
 1. [Kotlin Multiplatform Setup](https://medium.com/dynamic-content/kotlin-multiplatform-setup-84cdcc4d6341)
    _(which references this repository)_
-2. [Kotlin Multipaltform Setup (2) - API calls](https://medium.com/dynamic-content/kotlin-multiplatform-setup-2-api-calls-f7fb6d07f399)
+2. [Kotlin Multiplatform Setup (2) - API calls](https://medium.com/dynamic-content/kotlin-multiplatform-setup-2-api-calls-f7fb6d07f399)
 3. _More to come in the future..._
 
 ----
 ### AndroidStudio
-- `Android Studio Rabbit 2 | 2026.2.2 Patch 1 Build #AI-262.10968.63.2622.16840690` (built on November 5, 2026)
-- Kotlin Multiplatform plugin `262.10968.183-AS`
+- `Android Studio Rabbit 3 | 2026.2.3 Patch 1 Build #AI-262.10968.63.2623.17261753` (built on December 17, 2026)
+- Kotlin Multiplatform plugin `262.10968.222-AS`
 - Previews work on `kmpCompose` and `androidApp` modules without issues.
 
 ----
 ## Recent changes
 Go back in time through tags for each major change.
 
+* `December 18, 2026 - `[`tag "KMP-2026-12-18-gradle-convention"`](https://github.com/migueltt/kmpAcme/releases/tag/KMP-2026-12-18-gradle-convention) ([browse files](https://github.com/migueltt/kmpAcme/tree/KMP-2026-12-18-gradle-convention))
+  - Conventions plugin under module `build-logic`
+  - Minor libs and Gradle updates
 * `November 11, 2026 - `[`tag "KMP-2026-11-11-gradle-platform"`](https://github.com/migueltt/kmpAcme/releases/tag/KMP-2026-11-11-gradle-platform) ([browse files](https://github.com/migueltt/kmpAcme/tree/KMP-2026-11-11-gradle-platform))
   - Minor libs and Gradle updates
   - Change how `ModuleBuildConfig` is generated - only for main modules. Clients should rely on `kmpCompose` as much as possible.

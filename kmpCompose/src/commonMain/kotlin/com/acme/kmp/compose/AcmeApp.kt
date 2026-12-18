@@ -44,11 +44,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.tooling.preview.AndroidUiModes
-import androidx.compose.ui.tooling.preview.Devices
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -59,6 +54,7 @@ import com.acme.kmp.compose.kmpcompose.generated.resources.compose_multiplatform
 
 import com.acme.kmp.compose.theme.AppTheme
 import com.acme.kmp.compose.theme.Theme
+import com.acme.kmp.compose.ui.AcmePreviewAll
 import com.acme.kmp.shared.Greeting
 
 /** Main composable application with adaptive layout support.
@@ -179,7 +175,7 @@ private fun GreetingSection(
             ) {
                 Image(
                     painter = painterResource(Res.drawable.compose_multiplatform),
-                    modifier = Modifier.fillMaxWidth(fraction = 0.6f).padding(top = 16.dp) ,
+                    modifier = Modifier.fillMaxWidth(fraction = 0.6f).padding(top = 16.dp),
                     contentDescription = null,
                 )
                 Spacer(Modifier.height(8.dp))
@@ -206,7 +202,6 @@ private fun GreetingSection(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-
             }
         }
     }
@@ -250,72 +245,7 @@ private fun ApiResultsSection(
  */
 
 @Composable
-@Preview(
-    showBackground = true,
-    uiMode = AndroidUiModes.UI_MODE_NIGHT_NO,
-    showSystemUi = true,
-)
-private fun AcmeAppPreviewLight() {
-    AcmeApp()
-}
-
-@Composable
-@Preview(
-    showBackground = true,
-    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES,
-    showSystemUi = true,
-)
-private fun AcmeAppPreviewDark() {
-    AcmeApp()
-}
-
-@Composable
-@Preview(
-    showBackground = true,
-    uiMode = AndroidUiModes.UI_MODE_NIGHT_NO,
-    showSystemUi = true,
-    fontScale = 2.0f,
-)
-private fun AcmeAppPreviewLargeFont() {
-    AcmeApp()
-}
-
-@Composable
-@Preview(
-    name = "Phone",
-    device = Devices.PHONE,
-    showBackground = true,
-)
-private fun AcmeAppPreviewPhone() {
-    AcmeApp()
-}
-
-@Composable
-@Preview(
-    name = "Foldable",
-    device = Devices.FOLDABLE,
-    showBackground = true,
-)
-private fun AcmeAppPreviewFoldable() {
-    AcmeApp()
-}
-
-@Composable
-@Preview(
-    name = "Tablet",
-    device = Devices.TABLET,
-    showBackground = true,
-)
-private fun AcmeAppPreviewTablet() {
-    AcmeApp()
-}
-
-@Composable
-@Preview(
-    name = "Desktop",
-    device = Devices.DESKTOP,
-    showBackground = true,
-)
-private fun AcmeAppPreviewDesktop() {
+@AcmePreviewAll
+private fun AcmeAppPreview() {
     AcmeApp()
 }
