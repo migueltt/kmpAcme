@@ -14,12 +14,9 @@
  *    limitations under the License.
  */
 
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.kotlin.multiplatform.library)
+    alias(libs.plugins.convention.kmp.library)
+    alias(libs.plugins.convention.module.buildconfig)
     alias(libs.plugins.kotlinx.serialization)
 }
 
@@ -28,46 +25,8 @@ description = "Acme KMP Shared"
 version = "0.1.0"
 
 kotlin {
-    compilerOptions {
-        // Enable all warnings as errors
-        // allWarningsAsErrors.set(true)
-
-        // Enable experimental features
-        freeCompilerArgs.add("-XXLanguage:+ExplicitBackingFields")
-        freeCompilerArgs.add("-Xreturn-value-checker=full")
-    }
     android {
         namespace = project.group.toString()
-        compileSdk =
-            libs.versions.androidSdkCompile
-                .get()
-                .toInt()
-        minSdk =
-            libs.versions.androidSdkMin
-                .get()
-                .toInt()
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_21)
-        }
-        androidResources {
-            enable = true
-        }
-        withHostTest {
-            isIncludeAndroidResources = true
-        }
-    }
-    iosArm64()
-    iosSimulatorArm64()
-
-    jvm()
-
-    js {
-        browser()
-    }
-
-    @OptIn(ExperimentalWasmDsl::class)
-    wasmJs {
-        browser()
     }
 
     sourceSets {

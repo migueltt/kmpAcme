@@ -18,6 +18,8 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ktor)
     alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.convention.kotlin.options)
+    alias(libs.plugins.convention.module.buildconfig)
     application
 }
 
@@ -25,22 +27,10 @@ group = "com.acme.server.app"
 description = "Acme Server App"
 version = "0.1.0"
 
-kotlin {
-    compilerOptions {
-        // Enable all warnings as errors
-        // allWarningsAsErrors.set(true)
-
-        // Enable experimental features
-        freeCompilerArgs.add("-XXLanguage:+ExplicitBackingFields")
-        freeCompilerArgs.add("-Xreturn-value-checker=full")
-    }
-    sourceSets {
-        dependencies {
-            implementation(projects.kmpShared)
-            implementation(libs.bundles.ktor.server)
-            testImplementation(libs.bundles.ktor.server.test)
-        }
-    }
+dependencies {
+    implementation(projects.kmpShared)
+    implementation(libs.bundles.ktor.server)
+    testImplementation(libs.bundles.ktor.server.test)
 }
 
 java {

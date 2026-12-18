@@ -20,6 +20,7 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.convention.kotlin.options)
 }
 
 group = "com.acme.web"
@@ -40,7 +41,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":kmpCompose"))
+            implementation(projects.kmpCompose)
             implementation(libs.compose.ui)
         }
     }
